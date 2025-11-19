@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Nova Transação{% endblock %}
+
+{% block content %}
+<h3>Nova Transação</h3>
+
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+
+  <div class="mb-3">
+    {{ form.description.label(class="form-label") }}
+    {{ form.description(class="form-control", placeholder="Ex: Aluguel, Mercado, Salário") }}
+    {% if form.description.errors %}
+      <div class="form-text text-danger">
+        {{ form.description.errors[0] }}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="mb-3">
+    {{ form.type.label(class="form-label") }}
+    {{ form.type(class="form-select") }}
+    {% if form.type.errors %}
+      <div class="form-text text-danger">
+        {{ form.type.errors[0] }}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="mb-3">
+    {{ form.amount.label(class="form-label") }}
+    {{ form.amount(class="form-control", placeholder="0.00") }}
+    {% if form.amount.errors %}
+      <div class="form-text text-danger">
+        {{ form.amount.errors[0] }}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="mb-3">
+    {{ form.date.label(class="form-label") }}
+    {{ form.date(class="form-control") }}
+    <small class="text-muted">Formato: YYYY-MM-DD — se vazio, será usada a data de hoje</small>
+    {% if form.date.errors %}
+      <div class="form-text text-danger">
+        {{ form.date.errors[0] }}
+      </div>
+    {% endif %}
+  </div>
+
+  <button class="btn btn-primary">{{ form.submit.label.text }}</button>
+  <a class="btn btn-secondary" href="{{ url_for('main.index') }}">Cancelar</a>
+</form>
+{% endblock %}
